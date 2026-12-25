@@ -31,8 +31,8 @@
 
 ### UNKNOWN_RESOURCE_TYPE_OF_C
   - code : UNKNOWN_RESOURCE_TYPE_OF_C
-  - message : Could not reliably determine type of c (Record or RecordSet or RecordPart), thus using hasOrHadPart to refer to children
-  - [traduction du message] : Impossible de déterminer de manière fiable le type de *c* (*Record* ou *RecordSet* ou *RecordPart*), *hasOrHadPart* a été utilisé pour faire référence aux éléments enfants.
+  - message : Could not reliably determine type of c (Record or RecordSet or RecordPart), thus using hasDirectPart to refer to children
+  - [traduction du message] : Impossible de déterminer de manière fiable le type de *c* (*Record* ou *RecordSet* ou *RecordPart*), *hasDirectPart* a été utilisé pour faire référence aux éléments enfants.
 
 
 ## Codes et messages d’erreurs

@@ -25,7 +25,7 @@
 
 ### UNKNOWN_RESOURCE_TYPE_OF_C
   - code : UNKNOWN_RESOURCE_TYPE_OF_C
-  - message : Could not reliably determine type of c (Record or RecordSet or RecordPart), thus using hasOrHadPart to refer to children
+  - message : Could not reliably determine type of c (Record or RecordSet or RecordPart), thus using hasDirectPart to refer to children
 
 
 ## Error codes and messages

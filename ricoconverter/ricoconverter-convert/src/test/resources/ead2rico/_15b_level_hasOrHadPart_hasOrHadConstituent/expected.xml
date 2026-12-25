@@ -98,9 +98,9 @@
             <rdfs:seeAlso rdf:resource="https://www.siv.archives-nationales.culture.gouv.fr/siv/UD/FRAN_IR_058220/a3.2"/>
           </rico:Instantiation>
         </rico:hasOrHadInstantiation>
-        <rico:hasOrHadConstituent>
+        <rico:hasDirectConstituent>
           <rico:RecordResource rdf:about="recordResource/058220-a3.2-child">
-            <rico:isOrWasConstituentOf rdf:resource="recordResource/058220-a3.2"/>
+            <rico:isDirectConstituentOf rdf:resource="recordResource/058220-a3.2"/>
             <rico:hasOrHadInstantiation>
                 <rico:Instantiation rdf:about="instantiation/058220-a3.2-child-i1">
                 <rico:isOrWasInstantiationOf rdf:resource="recordResource/058220-a3.2-child"/>
@@ -108,7 +108,7 @@
             </rico:Instantiation>
             </rico:hasOrHadInstantiation>
           </rico:RecordResource>
-        </rico:hasOrHadConstituent>
+        </rico:hasDirectConstituent>
     </rico:RecordResource>
 
     <!-- cas 3.3 : c Unknown -->
@@ -122,9 +122,9 @@
             <rdfs:seeAlso rdf:resource="https://www.siv.archives-nationales.culture.gouv.fr/siv/UD/FRAN_IR_058220/a3.3"/>
           </rico:Instantiation>
         </rico:hasOrHadInstantiation>
-        <rico:hasOrHadPart>
+        <rico:hasDirectPart>
           <rico:RecordResource rdf:about="recordResource/058220-a3.3-child">
-            <rico:isOrWasPartOf rdf:resource="recordResource/058220-a3.3"/>
+            <rico:isDirectPartOf rdf:resource="recordResource/058220-a3.3"/>
             <rico:hasOrHadInstantiation>
                 <rico:Instantiation rdf:about="instantiation/058220-a3.3-child-i1">
                 <rico:isOrWasInstantiationOf rdf:resource="recordResource/058220-a3.3-child"/>
@@ -132,7 +132,7 @@
             </rico:Instantiation>
             </rico:hasOrHadInstantiation>
           </rico:RecordResource>
-        </rico:hasOrHadPart>
+        </rico:hasDirectPart>
     </rico:RecordResource>
 
     <!-- cas 3.4 : c RecordPart -->
@@ -145,10 +145,10 @@
             <rdfs:seeAlso rdf:resource="https://www.siv.archives-nationales.culture.gouv.fr/siv/UD/FRAN_IR_058220/a3.4"/>
           </rico:Instantiation>
         </rico:hasOrHadInstantiation>
-        <rico:hasOrHadPart>
+        <rico:hasDirectPart>
           <rico:RecordResource rdf:about="recordResource/058220-a3.4-child">
-            <rico:isOrWasPartOf rdf:resource="recordResource/058220-a3.4"/>
-            <!-- This is a RecordPart, hence using isOrWasPartOf -->
+            <rico:isDirectPartOf rdf:resource="recordResource/058220-a3.4"/>
+            <!-- The parent is unknown; the child is explicitly typed RecordPart. -->
             <rdf:type rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordPart"/>
             <dc:type>page-de-titre</dc:type>
             <rico:type>page-de-titre</rico:type>  
@@ -158,8 +158,19 @@
                 <rdfs:seeAlso rdf:resource="https://www.siv.archives-nationales.culture.gouv.fr/siv/UD/FRAN_IR_058220/a3.4-child"/>
             </rico:Instantiation>
             </rico:hasOrHadInstantiation>
+            <rico:hasDirectConstituent>
+              <rico:RecordResource rdf:about="recordResource/058220-a3.4-grandchild">
+                <rico:isDirectConstituentOf rdf:resource="recordResource/058220-a3.4-child"/>
+                <rico:hasOrHadInstantiation>
+                  <rico:Instantiation rdf:about="instantiation/058220-a3.4-grandchild-i1">
+                    <rico:isOrWasInstantiationOf rdf:resource="recordResource/058220-a3.4-grandchild"/>
+                    <rdfs:seeAlso rdf:resource="https://www.siv.archives-nationales.culture.gouv.fr/siv/UD/FRAN_IR_058220/a3.4-grandchild"/>
+                  </rico:Instantiation>
+                </rico:hasOrHadInstantiation>
+              </rico:RecordResource>
+            </rico:hasDirectConstituent>
           </rico:RecordResource>
-        </rico:hasOrHadPart>
+        </rico:hasDirectPart>
     </rico:RecordResource>
 
 </rdf:RDF>
