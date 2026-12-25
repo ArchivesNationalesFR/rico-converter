@@ -20,17 +20,19 @@
             <c id="a3.1" level="subfonds">
                 <c id="a3.1-child" />
             </c>
-            <!-- Cas 3.2 c Record == rico:hasOrHadConstituent -->
+            <!-- Cas 3.2 c Record == rico:hasDirectConstituent -->
             <c id="a3.2" level="item">
                 <c id="a3.2-child" />
             </c>
-            <!-- Cas 3.3 c Unknown == rico:hasOrHadPart -->
+            <!-- Cas 3.3 c Unknown == rico:hasDirectPart -->
             <c id="a3.3">
                 <c id="a3.3-child" />
             </c>
-            <!-- Cas 3.4 c Unknown with RecordPart children == rico:hasOrHadPart and child is typed as RecordPart -->
+            <!-- Cas 3.4 c Unknown with RecordPart children == rico:hasDirectPart and child is typed as RecordPart -->
             <c id="a3.4">
-                <c id="a3.4-child" level="otherlevel" otherlevel="page-de-titre" />
+                <c id="a3.4-child" level="otherlevel" otherlevel="page-de-titre">
+                    <c id="a3.4-grandchild"/>
+                </c>
             </c>
         </dsc>
     </archdesc>

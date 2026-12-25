@@ -422,6 +422,14 @@
 				<xsl:when test="ead2rico:isRicoRecordSet(ancestor::*[local-name() = 'c' or local-name() = 'archdesc'][1])">
 					<rico:isDirectlyIncludedIn rdf:resource="{ead2rico:URI-RecordResource($parentRecordResourceId)}" />	
 				</xsl:when>
+				<!-- Only a nested component denotes an immediate c-to-c edge.
+				     Leave archdesc and other non-c container handling unchanged. -->
+				<xsl:when test="parent::c[ead2rico:isRicoRecord(.) or ead2rico:isRicoRecordPart(.)]">
+					<rico:isDirectConstituentOf rdf:resource="{ead2rico:URI-RecordResource($parentRecordResourceId)}" />
+				</xsl:when>
+				<xsl:when test="parent::c">
+					<rico:isDirectPartOf rdf:resource="{ead2rico:URI-RecordResource($parentRecordResourceId)}" />
+				</xsl:when>
 				<xsl:when test="ead2rico:isRicoRecord(ancestor::*[local-name() = 'c' or local-name() = 'archdesc'][1])">
 					<rico:isOrWasConstituentOf rdf:resource="{ead2rico:URI-RecordResource($parentRecordResourceId)}" />	
 				</xsl:when>
@@ -527,7 +535,7 @@
 			<!-- generates other Instantiations -->
 			<xsl:apply-templates select="daogrp" />
 			
-			<!-- children c's : generate directlyIncludes/hasOrHadConstituent/hasOrHadPart recursively (contrary to first level archdesc) -->
+			<!-- children c's : generate directlyIncludes/hasDirectConstituent/hasDirectPart recursively (contrary to first level archdesc) -->
 			<!-- predicate depends on type of Record -->
 			<xsl:variable name="currentC" select="." />
 			<xsl:for-each select="c">
@@ -537,15 +545,15 @@
 							<xsl:apply-templates select="." />
 						</rico:directlyIncludes>
 					</xsl:when>
-					<xsl:when test="ead2rico:isRicoRecord($currentC)">
-						<rico:hasOrHadConstituent>
+					<xsl:when test="ead2rico:isRicoRecord($currentC) or ead2rico:isRicoRecordPart($currentC)">
+						<rico:hasDirectConstituent>
 							<xsl:apply-templates select="." />
-						</rico:hasOrHadConstituent>
+						</rico:hasDirectConstituent>
 					</xsl:when>
 					<xsl:otherwise>
-						<rico:hasOrHadPart>
+						<rico:hasDirectPart>
 							<xsl:apply-templates select="." />
-						</rico:hasOrHadPart>
+						</rico:hasDirectPart>
 						<!--
 						This is outputting a lot of messages, commenting for now
 						<xsl:value-of select="ead2rico:warning($faId, 'UNKNOWN_RESOURCE_TYPE_OF_C', $currentC/@level)" />
